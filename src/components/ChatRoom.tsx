@@ -70,8 +70,10 @@ export default function ChatRoom({
 	}, [roomId, supabase])
 
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-	}, [])
+		if (messages.length > 0) {
+			messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+		}
+	}, [messages.length])
 
 	const sendMessage = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault()

@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import { updatePassword } from '@/actions/auth'
 import Message from '@/components/messages/message'
 
-export default async function ResetPasswordPage(
+export default function ResetPasswordPage(
 	props: PageProps<'/auth/reset-password'>,
 ) {
 	const messagePromise = props.searchParams.then((params) => params.message)
@@ -23,7 +23,7 @@ export default async function ResetPasswordPage(
 				<button
 					className="mb-2 rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:opacity-90"
 					formAction={updatePassword}
-					type="button"
+					type="submit"
 				>
 					Update Password
 				</button>
