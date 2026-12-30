@@ -8,7 +8,14 @@ export async function GET(request: Request) {
 	const requestUrl = new URL(request.url)
 	const code = requestUrl.searchParams.get('code')
 	const origin = requestUrl.origin
-	const next = requestUrl.searchParams.get('next') ?? '/'
+	const nextParam = requestUrl.searchParams.get('next') ?? '/'
+	// Only allow same-site relative paths so the redirect can't leave the site
+	const next =
+		nextParam.startsWith('/') &&
+		!nextParam.startsWith('//') &&
+		!nextParam.startsWith('/\\')
+			? nextParam
+			: '/'
 
 	if (code) {
 		const supabase = await createClient()
