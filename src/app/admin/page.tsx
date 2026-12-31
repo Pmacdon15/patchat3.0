@@ -30,11 +30,15 @@ export default function AdminPage() {
 		},
 	)
 
-	const usersPromise = supabasePromise.then((s) =>
-		s
-			.from('profiles')
-			.select('*, user_settings(max_rooms_allowed, is_admin)')
-			.then(({ data }) => (data as ProfileWithSettings[]) || []),
+	// Only load the user list once the admin check has passed
+	const usersPromise = Promise.all([supabasePromise, adminCheckPromise]).then(
+		([s, isAdmin]) => {
+			if (!isAdmin) return [] as ProfileWithSettings[]
+			return s
+				.from('profiles')
+				.select('*, user_settings(max_rooms_allowed, is_admin)')
+				.then(({ data }) => (data as ProfileWithSettings[]) || [])
+		},
 	)
 
 	return (
