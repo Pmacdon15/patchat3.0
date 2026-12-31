@@ -28,10 +28,10 @@ export async function createRoom(formData: FormData) {
 		.select('*', { count: 'exact', head: true })
 		.eq('created_by', user.id)
 
-	if (count !== null && count >= (settings?.max_rooms_allowed || 3)) {
-		throw new Error(
-			`You have reached your limit of ${settings?.max_rooms_allowed} rooms.`,
-		)
+	const maxRooms = settings?.max_rooms_allowed || 3
+
+	if (count !== null && count >= maxRooms) {
+		throw new Error(`You have reached your limit of ${maxRooms} rooms.`)
 	}
 
 	const { data: room, error } = await supabase

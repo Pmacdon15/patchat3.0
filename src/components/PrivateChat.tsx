@@ -95,8 +95,10 @@ export default function PrivateChat({
 	}, [currentUserId, otherUser.id, supabase])
 
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-	}, [])
+		if (messages.length > 0) {
+			messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+		}
+	}, [messages.length])
 
 	const sendMessage = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault()
